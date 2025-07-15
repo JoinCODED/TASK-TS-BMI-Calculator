@@ -6,9 +6,9 @@
  * - The equation for BMI is (weight (kg) / height^2(m)).
  */
 function calculateBMI(weight: number, height: number): number {
-  // Write your code here 👇🏼
-  const BMI = 0;
-  // Stop making changes here!
+  let BMI = 0;
+  const heightInMeters = height / 100;
+  BMI = weight / heightInMeters ** 2;
   return BMI;
 }
 
@@ -22,11 +22,16 @@ function calculateBMI(weight: number, height: number): number {
 type BMIStatus = "underweight" | "healthy" | "overweight" | "obese";
 
 function getBMIState(BMI: number): BMIStatus {
-  // Don't change this variable
   let BMIState: BMIStatus = "obese";
-  // Write your code here 👇🏼
-
-  // Stop making changes here!
+  if (BMI < 18.5) {
+    BMIState = "underweight";
+  } else if (BMI >= 18.5 && BMI < 25) {
+    BMIState = "healthy";
+  } else if (BMI >= 25 && BMI < 30) {
+    BMIState = "overweight";
+  } else {
+    BMIState = "obese";
+  }
   return BMIState;
 }
 
