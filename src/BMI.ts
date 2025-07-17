@@ -7,7 +7,8 @@
  */
 function calculateBMI(weight: number, height: number): number {
   // Write your code here 👇🏼
-  const BMI = 0;
+  const heightInMeters = height / 100;
+  const BMI = weight / (heightInMeters * heightInMeters);
   // Stop making changes here!
   return BMI;
 }
@@ -25,7 +26,15 @@ function getBMIState(BMI: number): BMIStatus {
   // Don't change this variable
   let BMIState: BMIStatus = "obese";
   // Write your code here 👇🏼
-
+  if (BMI < 18.5) {
+    BMIState = "underweight";
+  } else if (BMI >= 18.5 && BMI < 25) {
+    BMIState = "healthy";
+  } else if (BMI >= 25 && BMI < 30) {
+    BMIState = "overweight";
+  } else if (BMI >= 30) {
+    BMIState = "obese";
+  }
   // Stop making changes here!
   return BMIState;
 }
